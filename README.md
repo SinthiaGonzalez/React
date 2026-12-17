@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# React: Fase 4 del bootcamp de Corner Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Laboratorio 3 de la fase 4: una aplicación React + TypeScript creada con Vite, con una tabla de datos genérica y editable, y una utilidad de fechas con date-fns. Los laboratorios 1 y 2 están en el repositorio `typescript`.
 
-Currently, two official plugins are available:
+## Qué incluye
+- **`DataTable<T>`** (`src/components/DataTable.tsx`): tabla genérica para cualquier tipo de fila. Las columnas se definen con claves de `T`, y TypeScript comprueba que existan y que su formato y su edición usen el tipo correcto.
+- **Edición de filas** con un estado `Partial<T>`, validación de cada campo y guardado de solo los campos modificados.
+- **`diferenciaEnDias(inicio, fin)`** (`src/utils/fechas.ts`): días de calendario entre dos fechas, con date-fns.
+- **Calculadora de días** (`src/components/CalculadoraDias.tsx`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estructura
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+  components/   DataTable, CalculadoraDias
+  datos/        datos de ejemplo
+  types/        interfaces del dominio
+  utils/        funciones utilitarias (fechas)
+  App.tsx
+docs/
+  arquitectura-final.md
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comandos
+
+```bash
+npm install
+npm run dev        # servidor de desarrollo en http://localhost:5173
+npm run typecheck  # revisa los tipos (0 errores)
+npm run lint       # oxlint
+npm run build      # compila a dist/
+```
+
+## Tecnologías
+React 19, TypeScript 7 en modo estricto, Vite 8 y date-fns 4.
+
+La documentación de arquitectura está en [`docs/arquitectura-final.md`](docs/arquitectura-final.md).
